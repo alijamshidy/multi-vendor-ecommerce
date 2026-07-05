@@ -1,177 +1,142 @@
 # Multi-Vendor E-Commerce
 
-فرانت‌اند فروشگاه چندفروشنده با **Next.js 16**، **TypeScript** و **Tailwind CSS 4**. این پروژه به یک API بک‌اند (Django REST) متصل می‌شود و از چندزبانگی (انگلیسی / فارسی با پشتیبانی RTL) و نقش‌های مختلف کاربری پشتیبانی می‌کند.
+A multi-vendor e-commerce frontend built with Next.js, TypeScript, Tailwind CSS, Zustand, and a marketplace API backend. The app supports public storefront browsing, customer workflows, seller dashboards, admin management, authentication, multilingual routing, and RTL-friendly UI.
 
-## ویژگی‌ها
+## Screenshot
 
-- صفحه اصلی، لیست محصولات، جزئیات محصول و دسته‌بندی‌ها
-- سبد خرید، تسویه‌حساب و سفارش‌ها
-- احراز هویت (ورود، ثبت‌نام، بازیابی رمز عبور)
-- داشبورد **مشتری**، **فروشنده** و **مدیر**
-- مدیریت محصولات و دسته‌بندی‌ها (پنل ادمین / فروشنده)
-- نظرات و امتیازدهی
-- چندزبانگی با `next-intl` (`en` / `fa`)
-- پروکسی API از طریق Route Handlerهای Next.js (`/api/v1/*`)
+Add screenshots to `docs/screenshots/` and update the links below:
 
-## پیش‌نیازها
+```md
+![Storefront](docs/screenshots/storefront.png)
+![Seller dashboard](docs/screenshots/seller-dashboard.png)
+![Admin dashboard](docs/screenshots/admin-dashboard.png)
+```
 
-| ابزار                          | نسخه پیشنهادی                            |
-| ------------------------------ | ---------------------------------------- |
-| [Node.js](https://nodejs.org/) | 20 یا بالاتر                             |
-| [pnpm](https://pnpm.io/)       | 9.x (در Docker از 9.15.9 استفاده می‌شود) |
-| بک‌اند Django REST             | روی پورت `8000` (پیش‌فرض)                |
+## Features
 
-> **نکته:** بدون اجرای بک‌اند، درخواست‌های API با خطای `502` یا `Unable to reach the API server` مواجه می‌شوند.
+- Public storefront with categories, collections, product pages, cart, wishlist, and checkout
+- Customer dashboard with orders, profile, reviews, and chat
+- Seller dashboard with products, orders, payments, sales, and account status pages
+- Admin dashboard for categories, products, sellers, sales, content, chat, and payment requests
+- Authentication with password and OTP-based flows
+- API proxy layer for backend communication
+- Multilingual routing with English/Persian support and RTL-ready layout
+- Zustand stores for auth, cart, products, orders, sellers, reviews, wishlist, chat, and payments
+- Dockerfile and Docker Compose support
 
-## راه‌اندازی سریع
+## Tech Stack
 
-### ۱. کلون و نصب وابستگی‌ها
+- Next.js 16
+- React 18
+- TypeScript
+- Tailwind CSS 4
+- Zustand
+- Axios
+- NextAuth
+- Radix UI
+- Framer Motion
+- Socket.IO Client
+- Docker
+
+## Installation
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/alijamshidy/multi-vendor-ecommerce.git
-cd cildur-front
+cd multi-vendor-ecommerce
+```
+
+Install dependencies:
+
+```bash
 pnpm install
 ```
 
-### ۲. تنظیم متغیرهای محیطی
+Create `.env.local`:
 
-فایل `.env.local` در ریشه پروژه بسازید:
-
-```env
-# آدرس API برای مرورگر (same-origin proxy)
-NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
-
-# آدرس سایت (برای اشتراک‌گذاری لینک و ...)
-NEXT_PUBLIC_WEBSITE_URL=http://localhost:3000
-
-# آدرس بک‌اند برای درخواست‌های سمت سرور Next.js (اختیاری؛ پیش‌فرض: http://localhost:8000)
-API_URL=http://localhost:8000
-
-# API خارجی (اختیاری — فقط برای route داخلی /api/products)
-EXTERNAL_API_URL=
-EXTERNAL_API_TOKEN=
+```bash
+cp .env.example .env.local
 ```
 
-| متغیر                     | توضیح                                  |
-| ------------------------- | -------------------------------------- |
-| `NEXT_PUBLIC_API_URL`     | آدرس API که در مرورگر استفاده می‌شود   |
-| `NEXT_PUBLIC_WEBSITE_URL` | URL عمومی سایت                         |
-| `API_URL`                 | آدرس بک‌اند برای SSR و Route Handlerها |
-| `EXTERNAL_API_URL`        | API خارجی (اختیاری)                    |
-| `EXTERNAL_API_TOKEN`      | توکن Bearer برای API خارجی (اختیاری)   |
-
-### ۳. اجرای بک‌اند
-
-بک‌اند Django REST را روی `http://localhost:8000` اجرا کنید. این فرانت‌اند انتظار دارد API در مسیر `/api/v1/` در دسترس باشد.
-
-### ۴. اجرای سرور توسعه
+Start the development server:
 
 ```bash
 pnpm dev
 ```
 
-مرورگر را باز کنید:
+Open `http://localhost:3000`.
 
-- انگلیسی: [http://localhost:3000/en](http://localhost:3000/en)
-- فارسی: [http://localhost:3000/fa](http://localhost:3000/fa)
-
-## دستورات npm
-
-| دستور        | کاربرد               |
-| ------------ | -------------------- |
-| `pnpm dev`   | اجرای سرور توسعه     |
-| `pnpm build` | ساخت نسخه production |
-| `pnpm start` | اجرای نسخه build‌شده |
-| `pnpm lint`  | بررسی ESLint         |
-
-## Docker
-
-برای اجرا با Docker Compose:
+### Docker
 
 ```bash
 docker compose up --build
 ```
 
-پیش‌فرض‌ها:
+The compose file maps the app to `http://localhost:3002` by default.
 
-- فرانت‌اند روی پورت **3002** (`http://localhost:3002`)
-- داخل کانتینر، `API_URL` به `http://host.docker.internal:8000` اشاره می‌کند (بک‌اند باید روی host اجرا باشد)
+## Environment Variables
 
-متغیرهای اختیاری در `.env`:
+Create `.env.local` with these values:
 
 ```env
-PORT=3002
-NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
-NEXT_PUBLIC_WEBSITE_URL=http://localhost:3002
+MARKETPLACE_API_URL=http://localhost:5000
+NEXT_PUBLIC_MARKETPLACE_API_URL=http://localhost:5000
+NEXT_PUBLIC_WEBSITE_URL=http://localhost:3000
+
+NEXTAUTH_SECRET=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
 ```
 
-## ساختار پروژه
+## Folder Structure
 
-```
-app/
-├── [locale]/              # مسیرهای چندزبانه
-│   ├── (auth)/            # login, register, reset_password
-│   └── (default)/         # صفحات اصلی فروشگاه
-│       ├── admin/         # پنل مدیر
-│       ├── seller/        # پنل فروشنده
-│       ├── customer/      # داشبورد مشتری
-│       ├── products/      # لیست و جزئیات محصول
-│       ├── cart/          # سبد خرید
-│       └── checkout/      # تسویه‌حساب
-├── api/v1/[...path]/      # پروکسی به بک‌اند Django
-components/                # کامپوننت‌های UI و صفحات
-store/                     # Zustand stores (auth, cart, products, ...)
-i18n/                      # تنظیمات next-intl
-messages/                  # en.json, fa.json
-lib/                       # axios, auth, api-proxy
-proxy.ts                   # middleware: i18n + احراز هویت + نقش‌ها
-```
-
-## مسیرهای اصلی
-
-| مسیر                           | توضیح           | دسترسی       |
-| ------------------------------ | --------------- | ------------ |
-| `/[locale]`                    | صفحه اصلی       | عمومی        |
-| `/[locale]/products`           | لیست محصولات    | عمومی        |
-| `/[locale]/products/[id]`      | جزئیات محصول    | عمومی        |
-| `/[locale]/login`              | ورود            | عمومی        |
-| `/[locale]/register`           | ثبت‌نام         | عمومی        |
-| `/[locale]/cart`               | سبد خرید        | نیاز به ورود |
-| `/[locale]/checkout`           | تسویه‌حساب      | نیاز به ورود |
-| `/[locale]/customer/dashboard` | داشبورد مشتری   | مشتری        |
-| `/[locale]/seller/dashboard`   | داشبورد فروشنده | فروشنده      |
-| `/[locale]/admin/dashboard`    | داشبورد مدیر    | مدیر         |
-
-## معماری API
-
-```
-مرورگر  →  /api/v1/*  →  Route Handler (Next.js)  →  Django REST (localhost:8000)
+```text
+.
+├── app/
+│   ├── api/
+│   └── [locale]/
+│       ├── (auth)/
+│       └── (default)/
+├── components/
+│   ├── admin/
+│   ├── auth/
+│   ├── catalog/
+│   ├── commerce/
+│   ├── layout/
+│   ├── pages/
+│   └── ui/
+├── context/
+├── hooks/
+├── i18n/
+├── lib/
+├── messages/
+├── public/
+├── store/
+├── types/
+└── utils/
 ```
 
-- در **مرورگر**، axios به `/api/v1` درخواست می‌زند (same-origin).
-- در **سرور** (SSR)، مستقیماً به `API_URL` متصل می‌شود.
-- توکن JWT از cookie/localStorage در header `Authorization` ارسال می‌شود.
+## Demo
 
-## تکنولوژی‌ها
+No public demo URL is configured for this repository yet.
 
-- **Framework:** Next.js 16 (App Router)
-- **UI:** Tailwind CSS 4، Radix UI / shadcn-style components
-- **State:** Zustand
-- **Forms:** React Hook Form + Zod
-- **HTTP:** Axios
-- **i18n:** next-intl (انگلیسی / فارسی + RTL)
-- **Charts:** Recharts
-- **Carousel:** Embla Carousel
+When deployed, add the URL here:
 
-## عیب‌یابی
+```md
+Live demo: https://your-demo-url.com
+```
 
-| مشکل                             | راه‌حل                                                          |
-| -------------------------------- | --------------------------------------------------------------- |
-| `Unable to reach the API server` | بک‌اند Django را روی پورت 8000 اجرا کنید                        |
-| ریدایرکت به `/login`             | برای مسیرهای محافظت‌شده باید وارد شوید                          |
-| خطای 403 در `/admin`             | فقط کاربران با نقش `admin` دسترسی دارند                         |
-| API در Docker کار نمی‌کند        | `API_URL` باید `host.docker.internal:8000` باشد، نه `localhost` |
+## Repository Metadata
 
-## لایسنس
+Suggested description:
 
-پروژه خصوصی (`private: true`).
+```text
+Multi-vendor e-commerce frontend with Next.js, TypeScript, seller/admin dashboards, multilingual routing, chat, cart, checkout, and marketplace API integration.
+```
+
+Suggested topics:
+
+```text
+nextjs, typescript, ecommerce, marketplace, multi-vendor, seller-dashboard, admin-dashboard, zustand, tailwindcss, docker
+```
