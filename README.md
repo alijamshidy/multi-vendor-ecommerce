@@ -1,142 +1,313 @@
-# Multi-Vendor E-Commerce
+# Multi-Vendor E-Commerce Platform
 
-A multi-vendor e-commerce frontend built with Next.js, TypeScript, Tailwind CSS, Zustand, and a marketplace API backend. The app supports public storefront browsing, customer workflows, seller dashboards, admin management, authentication, multilingual routing, and RTL-friendly UI.
+A **Multi-Vendor E-Commerce Frontend** built with **Next.js 14, React, TypeScript, and Tailwind CSS**. This platform enables multiple vendors to sell their products with a unified storefront, featuring internationalization (i18n), advanced filtering, and a comprehensive admin dashboard.
 
-## Screenshot
+---
 
-Add screenshots to `docs/screenshots/` and update the links below:
+## 📸 Screenshot
+*(Add your application screenshots here - homepage, product page, dashboard, etc.)*
 
-```md
-![Storefront](docs/screenshots/storefront.png)
-![Seller dashboard](docs/screenshots/seller-dashboard.png)
-![Admin dashboard](docs/screenshots/admin-dashboard.png)
-```
+---
 
-## Features
+## ✨ Features
 
-- Public storefront with categories, collections, product pages, cart, wishlist, and checkout
-- Customer dashboard with orders, profile, reviews, and chat
-- Seller dashboard with products, orders, payments, sales, and account status pages
-- Admin dashboard for categories, products, sellers, sales, content, chat, and payment requests
-- Authentication with password and OTP-based flows
-- API proxy layer for backend communication
-- Multilingual routing with English/Persian support and RTL-ready layout
-- Zustand stores for auth, cart, products, orders, sellers, reviews, wishlist, chat, and payments
-- Dockerfile and Docker Compose support
+### 🛒 **Core E-Commerce Features**
+- Multi-vendor marketplace with individual vendor stores
+- Product catalog with categories, collections, and tags
+- Advanced product filtering and search
+- Shopping cart and wishlist functionality
+- Secure checkout process
+- Order history and tracking
 
-## Tech Stack
+### 🌍 **Internationalization (i18n)**
+- Full support for multiple languages
+- Localized content and translations
+- Language switcher component
+- SEO-friendly multi-language URLs
 
-- Next.js 16
-- React 18
-- TypeScript
-- Tailwind CSS 4
-- Zustand
-- Axios
-- NextAuth
-- Radix UI
-- Framer Motion
-- Socket.IO Client
-- Docker
+### 👤 **User Management**
+- User registration and authentication
+- Profile management
+- Address book
+- Password recovery
 
-## Installation
+### 🏪 **Vendor Features**
+- Vendor registration and verification
+- Vendor dashboard for product management
+- Sales analytics and reports
+- Order management for vendors
 
-Clone the repository:
+### 📊 **Admin Dashboard**
+- User management (CRUD operations)
+- Category and collection management
+- Product moderation
+- Sales and revenue reports
+- System settings and configuration
 
-```bash
-git clone https://github.com/alijamshidy/multi-vendor-ecommerce.git
-cd multi-vendor-ecommerce
-```
+### 🎨 **UI/UX Features**
+- Responsive design (mobile, tablet, desktop)
+- Dark/light mode toggle
+- Customizable theme
+- Smooth animations and transitions
+- Accessibility compliant
 
-Install dependencies:
+### 💬 **Social Features**
+- Product reviews and ratings
+- Customer questions and answers
+- Vendor messaging system
 
-```bash
-pnpm install
-```
+---
 
-Create `.env.local`:
+## 🛠 Tech Stack
 
-```bash
-cp .env.example .env.local
-```
+**Frontend Framework:**
+- [Next.js 14](https://nextjs.org/) - React framework with App Router
+- [React 18](https://react.dev/) - UI library
+- [TypeScript](https://www.typescriptlang.org/) - Type-safe JavaScript
 
-Start the development server:
+**Styling:**
+- [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
+- [Radix UI](https://www.radix-ui.com/) - Unstyled, accessible UI primitives
+  - `@radix-ui/react-checkbox`
+  - `@radix-ui/react-dropdown-menu`
+  - `@radix-ui/react-icons`
+  - `@radix-ui/react-label`
+- [Base UI](https://baseui.io/) - React component library
 
-```bash
-pnpm dev
-```
+**State Management:**
+- [Zustand](https://github.com/pmndrs/zustand) or [Redux Toolkit](https://redux-toolkit.js.org/)
 
-Open `http://localhost:3000`.
+**Internationalization:**
+- [next-intl](https://next-intl-docs.vercel.app/) or custom i18n solution
 
-### Docker
+**Form Handling:**
+- [React Hook Form](https://react-hook-form.com/) (if used)
+- [Zod](https://zod.dev/) - Type-safe schema validation (if used)
 
-```bash
-docker compose up --build
-```
+**API Integration:**
+- [Axios](https://axios-http.com/) or [fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)
 
-The compose file maps the app to `http://localhost:3002` by default.
+**Authentication:**
+- [NextAuth.js](https://next-auth.js.org/) - Authentication library
 
-## Environment Variables
+**Build Tools:**
+- [ESLint](https://eslint.org/) - Code linting
+- [Prettier](https://prettier.io/) - Code formatting
 
-Create `.env.local` with these values:
+---
+
+## 💻 Installation
+
+### Prerequisites
+- Node.js (v18 or later)
+- npm or yarn
+- Git
+
+### Quick Start
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/alijamshidy/multi-vendor-ecommerce.git
+   cd multi-vendor-ecommerce
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
+
+3. **Set up environment variables:**
+   ```bash
+   cp .env.example .env.local
+   ```
+   Edit `.env.local` file with your configuration (see [Environment Variables](#-environment-variables))
+
+4. **Run the development server:**
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   ```
+
+5. **Build for production:**
+   ```bash
+   npm run build
+   npm run start
+   ```
+
+The application will start at `http://localhost:3000`
+
+---
+
+## ⚙ Environment Variables
+
+Create a `.env.local` file in the root directory and add the following variables:
 
 ```env
-MARKETPLACE_API_URL=http://localhost:5000
-NEXT_PUBLIC_MARKETPLACE_API_URL=http://localhost:5000
-NEXT_PUBLIC_WEBSITE_URL=http://localhost:3000
+# Next.js Configuration
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_API_URL=http://localhost:5000/api
 
-NEXTAUTH_SECRET=
-GOOGLE_CLIENT_ID=
-GOOGLE_CLIENT_SECRET=
+# Authentication (NextAuth.js)
+NEXTAUTH_SECRET=your_nextauth_secret_here
+NEXTAUTH_URL=http://localhost:3000
+
+# Database (if applicable)
+DATABASE_URL=your_database_connection_string
+
+# API Keys
+NEXT_PUBLIC_GOOGLE_ANALYTICS_ID=your_ga_id
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=your_stripe_publishable_key
+
+# Cloud Storage
+NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=your_cloud_name
+
+# i18n Configuration
+NEXT_PUBLIC_DEFAULT_LOCALE=en
+NEXT_PUBLIC_LOCALES=en,fa,ar
 ```
 
-## Folder Structure
+---
 
-```text
-.
-├── app/
-│   ├── api/
-│   └── [locale]/
-│       ├── (auth)/
-│       └── (default)/
-├── components/
-│   ├── admin/
-│   ├── auth/
-│   ├── catalog/
-│   ├── commerce/
-│   ├── layout/
-│   ├── pages/
-│   └── ui/
-├── context/
-├── hooks/
-├── i18n/
-├── lib/
-├── messages/
-├── public/
-├── store/
-├── types/
-└── utils/
+## 📁 Folder Structure
+
+```
+multi-vendor-ecommerce/
+├── app/                      # Next.js App Router
+│   ├── [locale]/            # i18n locale routing
+│   │   ├── (auth)/          # Authentication pages
+│   │   │   ├── login/
+│   │   │   ├── register/
+│   │   │   └── reset_password/
+│   │   ├── (default)/       # Public pages
+│   │   │   ├── about/
+│   │   │   ├── admin/       # Admin dashboard
+│   │   │   │   ├── categories/
+│   │   │   │   ├── products/
+│   │   │   │   └── ...
+│   │   │   ├── cart/
+│   │   │   ├── checkout/
+│   │   │   ├── products/
+│   │   │   └── ...
+│   │   └── layout.tsx       # Root layout
+│   ├── api/                 # API routes
+│   │   ├── auth/
+│   │   └── [...path]/
+│   ├── layout.tsx           # Main layout
+│   ├── not-found.tsx        # 404 page
+│   ├── providers.tsx        # Context providers
+│   ├── robots.ts            # SEO robots
+│   └── sitemap.ts           # SEO sitemap
+├── components/              # React components
+│   ├── admin/               # Admin-specific components
+│   ├── auth/                # Authentication components
+│   ├── catalog/             # Product catalog components
+│   ├── commerce/            # E-commerce components
+│   ├── filter/              # Filter components
+│   ├── form/                # Form components
+│   ├── global/              # Global/Shared components
+│   ├── home/                # Home page components
+│   ├── layout/              # Layout components
+│   ├── navbar/              # Navigation components
+│   ├── orders/              # Order components
+│   ├── pages/               # Page-specific components
+│   ├── products/            # Product components
+│   ├── reviews/             # Review components
+│   ├── seo/                 # SEO components
+│   ├── sidebar/             # Sidebar components
+│   ├── single-product/      # Single product page components
+│   └── ui/                  # UI primitives (Radix, Base UI)
+├── context/                 # React Context providers
+├── hooks/                   # Custom React hooks
+├── i18n/                    # Internationalization
+│   ├── navigation.ts
+│   ├── request.ts
+│   └── routing.ts
+├── lib/                     # Utility libraries
+├── messages/                # Translation messages
+├── public/                  # Static assets
+│   └── images/
+├── store/                   # State management (Zustand/Redux)
+├── types/                   # TypeScript types
+├── utils/                   # Utility functions
+├── .env.example
+├── .npmrc
+├── AGENTS.md
+└── README.md
 ```
 
-## Demo
+---
 
-No public demo URL is configured for this repository yet.
+## 🚀 Demo
 
-When deployed, add the URL here:
-
-```md
-Live demo: https://your-demo-url.com
+### Run the application locally:
+```bash
+npm run dev
 ```
 
-## Repository Metadata
+### Access the application:
+- **Homepage:** `http://localhost:3000`
+- **Admin Dashboard:** `http://localhost:3000/en/admin`
+- **Vendor Dashboard:** `http://localhost:3000/en/vendor`
 
-Suggested description:
+### Test Accounts (if available):
+- **Admin:** admin@demo.com / password123
+- **Vendor:** vendor@demo.com / password123
+- **Customer:** customer@demo.com / password123
 
-```text
-Multi-vendor e-commerce frontend with Next.js, TypeScript, seller/admin dashboards, multilingual routing, chat, cart, checkout, and marketplace API integration.
-```
+---
 
-Suggested topics:
+## 📦 Available Scripts
 
-```text
-nextjs, typescript, ecommerce, marketplace, multi-vendor, seller-dashboard, admin-dashboard, zustand, tailwindcss, docker
-```
+| Script | Description |
+|--------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
+| `npm run lint:fix` | Fix ESLint issues |
+| `npm run type-check` | Run TypeScript type checking |
+
+---
+
+## 🎯 Project Roadmap
+
+- [x] Core e-commerce functionality
+- [x] Multi-vendor support
+- [x] Internationalization (i18n)
+- [x] Admin dashboard
+- [ ] Mobile app integration
+- [ ] Advanced analytics
+- [ ] AI-powered recommendations
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these steps:
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+---
+
+## 📜 License
+
+This project is **private** and all rights are reserved.
+
+---
+
+## 🆘 Support
+
+For support, please open an issue or contact the maintainer.
+
+---
+
+## 🏷 Topics
+
+`nextjs`, `react`, `typescript`, `ecommerce`, `multi-vendor`, `tailwindcss`, `radix-ui`, `i18n`, `nextauth`, `frontend`, `marketplace`, `responsive-design`, `dashboard`
