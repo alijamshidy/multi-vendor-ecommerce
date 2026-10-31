@@ -1,107 +1,65 @@
 # Multi-Vendor E-Commerce Platform
 
-A **Multi-Vendor E-Commerce Frontend** built with **Next.js 14, React, TypeScript, and Tailwind CSS**. This platform enables multiple vendors to sell their products with a unified storefront, featuring internationalization (i18n), advanced filtering, and a comprehensive admin dashboard.
+A **Multi-Vendor E-Commerce Frontend** built with **Next.js 16, React 18, TypeScript, and Tailwind CSS** — a unified marketplace storefront with role-based dashboards for **admins, sellers (vendors), and customers**, full **i18n (English / فارسی RTL)**, and real-time chat.
 
----
-
-## 📸 Screenshot
-*(Add your application screenshots here - homepage, product page, dashboard, etc.)*
+> ⚠️ **This repository is frontend-only.** It requires the companion **Marketplace API** (Django REST, running on `http://localhost:5000` by default) for all data, authentication, and orders. Without it, only static pages render.
 
 ---
 
 ## ✨ Features
 
-### 🛒 **Core E-Commerce Features**
-- Multi-vendor marketplace with individual vendor stores
-- Product catalog with categories, collections, and tags
-- Advanced product filtering and search
-- Shopping cart and wishlist functionality
-- Secure checkout process
-- Order history and tracking
-
-### 🌍 **Internationalization (i18n)**
-- Full support for multiple languages
-- Localized content and translations
-- Language switcher component
-- SEO-friendly multi-language URLs
-
-### 👤 **User Management**
-- User registration and authentication
-- Profile management
-- Address book
-- Password recovery
-
-### 🏪 **Vendor Features**
-- Vendor registration and verification
-- Vendor dashboard for product management
-- Sales analytics and reports
-- Order management for vendors
-
-### 📊 **Admin Dashboard**
-- User management (CRUD operations)
-- Category and collection management
-- Product moderation
-- Sales and revenue reports
-- System settings and configuration
-
-### 🎨 **UI/UX Features**
-- Responsive design (mobile, tablet, desktop)
-- Dark/light mode toggle
-- Customizable theme
-- Smooth animations and transitions
-- Accessibility compliant
-
-### 💬 **Social Features**
+### 🛒 **Core E-Commerce**
+- Multi-vendor marketplace with vendor stores
+- Product catalog with categories and collections
+- Shopping cart, wishlist, and secure checkout (shipping + payment steps)
+- Order history and order details
 - Product reviews and ratings
-- Customer questions and answers
-- Vendor messaging system
+
+### 🏪 **Role Dashboards**
+- **Customer:** dashboard, orders, chat with sellers
+- **Seller:** dashboard, product management (CRUD), orders, sales reports, payments, chat — plus account-pending/deactivated states
+- **Admin:** dashboard, product & category management, seller approvals, sales reports, content management (CMS), payment requests, chat
+
+### 🌍 **Internationalization**
+- Locales: **`en`** (default) and **`fa`** (RTL support)
+- Powered by [next-intl](https://next-intl-docs.vercel.app/) with locale-prefixed, SEO-friendly URLs (`/en/...`, `/fa/...`)
+- Translations in `messages/en.json` and `messages/fa.json`
+
+### 🔐 **Authentication & Authorization**
+- Custom JWT auth against the Marketplace API (access token stored in localStorage + cookie, role stored in an `authRole` cookie)
+- Route protection via [`proxy.ts`](proxy.ts) — Next.js 16's renamed middleware (there is deliberately no `middleware.ts`)
+- Optional **Google SSO** via NextAuth (enabled only when `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` are set)
+
+### 💬 **Real-time**
+- In-app messaging (customer ↔ seller ↔ admin) via **Socket.IO**
+
+### 🎨 **UI/UX**
+- Responsive design (mobile, tablet, desktop)
+- Dark/light mode ([next-themes](https://github.com/pacocoursey/next-themes))
+- Radix UI primitives + shadcn-style components
 
 ---
 
 ## 🛠 Tech Stack
 
-**Frontend Framework:**
-- [Next.js 14](https://nextjs.org/) - React framework with App Router
-- [React 18](https://react.dev/) - UI library
-- [TypeScript](https://www.typescriptlang.org/) - Type-safe JavaScript
-
-**Styling:**
-- [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
-- [Radix UI](https://www.radix-ui.com/) - Unstyled, accessible UI primitives
-  - `@radix-ui/react-checkbox`
-  - `@radix-ui/react-dropdown-menu`
-  - `@radix-ui/react-icons`
-  - `@radix-ui/react-label`
-- [Base UI](https://baseui.io/) - React component library
-
-**State Management:**
-- [Zustand](https://github.com/pmndrs/zustand) or [Redux Toolkit](https://redux-toolkit.js.org/)
-
-**Internationalization:**
-- [next-intl](https://next-intl-docs.vercel.app/) or custom i18n solution
-
-**Form Handling:**
-- [React Hook Form](https://react-hook-form.com/) (if used)
-- [Zod](https://zod.dev/) - Type-safe schema validation (if used)
-
-**API Integration:**
-- [Axios](https://axios-http.com/) or [fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)
-
-**Authentication:**
-- [NextAuth.js](https://next-auth.js.org/) - Authentication library
-
-**Build Tools:**
-- [ESLint](https://eslint.org/) - Code linting
-- [Prettier](https://prettier.io/) - Code formatting
+- [Next.js 16](https://nextjs.org/) (App Router) + [React 18](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/) + [Radix UI](https://www.radix-ui.com/) + [@base-ui/react](https://base-ui.com/)
+- [Zustand](https://github.com/pmndrs/zustand) — state management
+- [next-intl](https://next-intl-docs.vercel.app/) — i18n
+- [Axios](https://axios-http.com/) — API client (proxied through Next.js API routes)
+- [Socket.IO client](https://socket.io/) — real-time chat
+- [NextAuth.js](https://next-auth.js.org/) — optional Google SSO
+- **Package manager: [pnpm](https://pnpm.io/) 9** (pinned in the Dockerfiles; npm/yarn are not supported — `package-lock.json` is gitignored)
 
 ---
 
 ## 💻 Installation
 
 ### Prerequisites
-- Node.js (v18 or later)
-- npm or yarn
+- **Node.js 20.9+** (required by Next.js 16)
+- **pnpm 9** (`corepack enable` if needed)
 - Git
+- The **Marketplace API** (Django REST) running at `http://localhost:5000` — see the note above
 
 ### Quick Start
 
@@ -113,61 +71,54 @@ A **Multi-Vendor E-Commerce Frontend** built with **Next.js 14, React, TypeScrip
 
 2. **Install dependencies:**
    ```bash
-   npm install
-   # or
-   yarn install
+   pnpm install
    ```
 
 3. **Set up environment variables:**
    ```bash
    cp .env.example .env.local
    ```
-   Edit `.env.local` file with your configuration (see [Environment Variables](#-environment-variables))
+   Edit `.env.local` (see [Environment Variables](#-environment-variables)).
 
 4. **Run the development server:**
    ```bash
-   npm run dev
-   # or
-   yarn dev
+   pnpm dev
    ```
 
 5. **Build for production:**
    ```bash
-   npm run build
-   npm run start
+   pnpm build
+   pnpm start
    ```
 
-The application will start at `http://localhost:3000`
+The application starts at `http://localhost:3000`.
+
+### Docker
+
+```bash
+docker compose up --build
+```
+
+- Single `web` service (Node 20 Alpine, multi-stage pnpm build, Next.js standalone output)
+- Host port **`3002`** → container port 3000 (override with `PORT`)
+- Inside Docker, set `MARKETPLACE_API_URL=http://host.docker.internal:5000` so the container can reach the API on your host
 
 ---
 
 ## ⚙ Environment Variables
 
-Create a `.env.local` file in the root directory and add the following variables:
+All variables are in [`.env.example`](.env.example):
 
-```env
-# Next.js Configuration
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-NEXT_PUBLIC_API_URL=http://localhost:5000/api
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `MARKETPLACE_API_URL` | Django API origin used **server-side** (API proxy) | `http://localhost:5000` |
+| `NEXT_PUBLIC_MARKETPLACE_API_URL` | Public API origin (media URLs), docker build arg | `http://localhost:5000` |
+| `NEXT_PUBLIC_WEBSITE_URL` | Public site URL (share links), docker build arg | `http://localhost:3000` |
+| `NEXTAUTH_SECRET` | Secret for the optional Google SSO route | — |
+| `GOOGLE_CLIENT_ID` | Google OAuth client ID (optional) | — |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret (optional) | — |
 
-# Authentication (NextAuth.js)
-NEXTAUTH_SECRET=your_nextauth_secret_here
-NEXTAUTH_URL=http://localhost:3000
-
-# Database (if applicable)
-DATABASE_URL=your_database_connection_string
-
-# API Keys
-NEXT_PUBLIC_GOOGLE_ANALYTICS_ID=your_ga_id
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=your_stripe_publishable_key
-
-# Cloud Storage
-NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=your_cloud_name
-
-# i18n Configuration
-NEXT_PUBLIC_DEFAULT_LOCALE=en
-NEXT_PUBLIC_LOCALES=en,fa,ar
-```
+**Architecture note:** browser code calls axios with baseURL `/api`, which is proxied by `app/api/[...path]/route.ts` to `${MARKETPLACE_API_URL}/api/...`. Server-side code calls the Django API directly. Never call port 5000 from browser code.
 
 ---
 
@@ -175,87 +126,56 @@ NEXT_PUBLIC_LOCALES=en,fa,ar
 
 ```
 multi-vendor-ecommerce/
-├── app/                      # Next.js App Router
-│   ├── [locale]/            # i18n locale routing
-│   │   ├── (auth)/          # Authentication pages
-│   │   │   ├── login/
-│   │   │   ├── register/
-│   │   │   └── reset_password/
-│   │   ├── (default)/       # Public pages
-│   │   │   ├── about/
-│   │   │   ├── admin/       # Admin dashboard
-│   │   │   │   ├── categories/
-│   │   │   │   ├── products/
-│   │   │   │   └── ...
-│   │   │   ├── cart/
-│   │   │   ├── checkout/
-│   │   │   ├── products/
-│   │   │   └── ...
-│   │   └── layout.tsx       # Root layout
-│   ├── api/                 # API routes
-│   │   ├── auth/
-│   │   └── [...path]/
-│   ├── layout.tsx           # Main layout
-│   ├── not-found.tsx        # 404 page
-│   ├── providers.tsx        # Context providers
-│   ├── robots.ts            # SEO robots
-│   └── sitemap.ts           # SEO sitemap
-├── components/              # React components
-│   ├── admin/               # Admin-specific components
-│   ├── auth/                # Authentication components
-│   ├── catalog/             # Product catalog components
-│   ├── commerce/            # E-commerce components
-│   ├── filter/              # Filter components
-│   ├── form/                # Form components
-│   ├── global/              # Global/Shared components
-│   ├── home/                # Home page components
-│   ├── layout/              # Layout components
-│   ├── navbar/              # Navigation components
-│   ├── orders/              # Order components
-│   ├── pages/               # Page-specific components
-│   ├── products/            # Product components
-│   ├── reviews/             # Review components
-│   ├── seo/                 # SEO components
-│   ├── sidebar/             # Sidebar components
-│   ├── single-product/      # Single product page components
-│   └── ui/                  # UI primitives (Radix, Base UI)
+├── app/
+│   ├── [locale]/            # i18n locale routing (en, fa)
+│   │   ├── (auth)/          # login, register, reset_password
+│   │   ├── admin/           # Admin dashboard (products, categories, sellers, sales, chat, content, payment-request)
+│   │   ├── seller/          # Seller dashboard (products CRUD, orders, sales, payments, chat)
+│   │   ├── customer/        # Customer dashboard, chat, categories, collections
+│   │   ├── products/        # Catalog + [id]
+│   │   ├── categories/      # + [slug]
+│   │   ├── collections/     # + [slug]
+│   │   ├── cart/            # Cart
+│   │   ├── checkout/        # Checkout (+ payment, shipping)
+│   │   ├── orders/          # Orders + [orderId]
+│   │   ├── wishlist/        # Wishlist
+│   │   ├── profile/         # Profile (+ change-password)
+│   │   ├── dashboard/       # Role dashboard entry
+│   │   └── ...              # about, blog, contact, reviews, unauthorized
+│   ├── api/
+│   │   ├── [...path]/       # Proxy to the Django Marketplace API
+│   │   └── auth/            # NextAuth (Google SSO)
+│   └── layout.tsx           # Root layout + providers
+├── components/              # admin/, auth/, catalog/, commerce/, filter/, form/,
+│   │                        # global/, home/, layout/, navbar/, orders/, pages/,
+│   │                        # products/, reviews/, seo/, sidebar/, single-product/, ui/
 ├── context/                 # React Context providers
 ├── hooks/                   # Custom React hooks
-├── i18n/                    # Internationalization
-│   ├── navigation.ts
-│   ├── request.ts
-│   └── routing.ts
-├── lib/                     # Utility libraries
-├── messages/                # Translation messages
-├── public/                  # Static assets
-│   └── images/
-├── store/                   # State management (Zustand/Redux)
+├── i18n/                    # next-intl (routing, navigation, request)
+├── lib/                     # API proxy, API types, mappers
+├── messages/                # en.json, fa.json
+├── store/                   # Zustand stores
 ├── types/                   # TypeScript types
 ├── utils/                   # Utility functions
+├── proxy.ts                 # Next.js 16 middleware — route & role protection
+├── docker-compose.yml
+├── Dockerfile / Dockerfile.dev
 ├── .env.example
-├── .npmrc
-├── AGENTS.md
-└── README.md
+└── AGENTS.md                # AI-agent / contributor guide (architecture, endpoints, conventions)
 ```
 
 ---
 
 ## 🚀 Demo
 
-### Run the application locally:
-```bash
-npm run dev
-```
+### Access the application (after `pnpm dev` and a running API):
+- **Homepage:** `http://localhost:3000` (redirects to `/en`)
+- **Admin dashboard:** `http://localhost:3000/en/admin/dashboard`
+- **Seller dashboard:** `http://localhost:3000/en/seller/dashboard`
+- **Customer dashboard:** `http://localhost:3000/en/customer/dashboard`
+- **Persian (RTL):** `http://localhost:3000/fa`
 
-### Access the application:
-- **Homepage:** `http://localhost:3000`
-- **Admin Dashboard:** `http://localhost:3000/en/admin`
-- **Vendor Dashboard:** `http://localhost:3000/en/vendor`
-
-### Test Accounts (if available):
-- **Admin:** admin@demo.com / password123
-- **Vendor:** vendor@demo.com / password123
-- **Customer:** customer@demo.com / password123
+> ℹ️ There are no demo accounts in this repo — users come from the Marketplace API's database (create them there, then log in through the UI).
 
 ---
 
@@ -263,22 +183,19 @@ npm run dev
 
 | Script | Description |
 |--------|-------------|
-| `npm run dev` | Start development server |
-| `npm run build` | Build for production |
-| `npm run start` | Start production server |
-| `npm run lint` | Run ESLint |
-| `npm run lint:fix` | Fix ESLint issues |
-| `npm run type-check` | Run TypeScript type checking |
+| `pnpm dev` | Start development server |
+| `pnpm build` | Build for production |
+| `pnpm start` | Start production server |
+| `pnpm lint` | Run ESLint |
 
 ---
 
 ## 🎯 Project Roadmap
 
 - [x] Core e-commerce functionality
-- [x] Multi-vendor support
-- [x] Internationalization (i18n)
-- [x] Admin dashboard
-- [ ] Mobile app integration
+- [x] Multi-vendor role dashboards (admin / seller / customer)
+- [x] Internationalization (en + fa RTL)
+- [x] Real-time chat
 - [ ] Advanced analytics
 - [ ] AI-powered recommendations
 
@@ -293,6 +210,8 @@ Contributions are welcome! Please follow these steps:
 3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
+
+> See [AGENTS.md](AGENTS.md) for the architecture overview, API conventions, and coding guidelines.
 
 ---
 
@@ -310,4 +229,4 @@ For support, please open an issue or contact the maintainer.
 
 ## 🏷 Topics
 
-`nextjs`, `react`, `typescript`, `ecommerce`, `multi-vendor`, `tailwindcss`, `radix-ui`, `i18n`, `nextauth`, `frontend`, `marketplace`, `responsive-design`, `dashboard`
+`nextjs`, `react`, `typescript`, `ecommerce`, `multi-vendor`, `marketplace`, `tailwindcss`, `zustand`, `i18n`, `rtl`, `dashboard`, `socket-io`, `frontend`
