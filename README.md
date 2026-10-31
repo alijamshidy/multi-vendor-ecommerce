@@ -6,6 +6,14 @@ A **Multi-Vendor E-Commerce Frontend** built with **Next.js 16, React 18, TypeSc
 
 ---
 
+## 📸 Screenshots
+
+| Login — customer / seller / admin tabs | Persian storefront (RTL, `/fa`) |
+|----------------------------------------|---------------------------------|
+| ![Login page](docs/screenshots/login.png) | ![Persian RTL storefront](docs/screenshots/home-fa.png) |
+
+---
+
 ## ✨ Features
 
 ### 🛒 **Core E-Commerce**
