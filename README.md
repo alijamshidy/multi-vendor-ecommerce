@@ -1,240 +1,116 @@
-# Multi-Vendor E-Commerce Platform
+# Multi-vendor e-commerce frontend
 
-A **Multi-Vendor E-Commerce Frontend** built with **Next.js 16, React 18, TypeScript, and Tailwind CSS** — a unified marketplace storefront with role-based dashboards for **admins, sellers (vendors), and customers**, full **i18n (English / فارسی RTL)**, and real-time chat.
+A Next.js 16 marketplace storefront with separate dashboards for admins, sellers, and customers. It supports English and Persian (RTL) and talks to the [nodejs-ecommerce-api](https://github.com/alijamshidy/nodejs-ecommerce-api) backend.
 
-> ⚠️ **This repository is frontend-only.** It requires the companion **Marketplace API** (Django REST, running on `http://localhost:5000` by default) for all data, authentication, and orders. Without it, only static pages render.
+![Login page with customer, seller, and admin tabs](docs/screenshots/login.png)
 
----
+> [!IMPORTANT]
+> This repository contains the frontend only. Every page that reads or writes data needs the Marketplace API running on `http://localhost:5000`.
 
-## 📸 Screenshots
+## Features
 
-| Login — customer / seller / admin tabs | Persian storefront (RTL, `/fa`) |
-|----------------------------------------|---------------------------------|
-| ![Login page](docs/screenshots/login.png) | ![Persian RTL storefront](docs/screenshots/home-fa.png) |
+- Storefront: categories, collections, product pages with reviews and ratings, cart, wishlist, and a two-step checkout (shipping, payment)
+- Customer area: dashboard, orders and order details, profile, password change, and chat
+- Seller area: product create, edit, and list, orders, sales, payments, discounted products, and chat. Sellers with a `pending` or `deactive` account status see a restricted set of pages
+- Admin area: dashboard, categories, products, seller approval, sales, content management, payment requests, and chat
+- Authentication: password login, OTP login, registration, password reset, and optional Google sign-in through NextAuth
+- Internationalization: `en` (default) and `fa` with RTL layout, using `next-intl` and locale-prefixed URLs such as `/en/products` and `/fa/products`
+- Real-time chat between customers, sellers, and admins over Socket.IO
+- Light and dark themes
 
----
+## Tech stack
 
-## ✨ Features
+- [Next.js 16](https://nextjs.org/) (App Router), [React 18](https://react.dev/), and [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS 4](https://tailwindcss.com/), [Radix UI](https://www.radix-ui.com/), and shadcn-style components
+- [Zustand](https://zustand.docs.pmnd.rs/) for state, [Axios](https://axios-http.com/) for HTTP, and [Zod](https://zod.dev/) for validation
+- [next-intl](https://next-intl.dev/) for translations in `messages/en.json` and `messages/fa.json`
+- [Socket.IO client](https://socket.io/) for chat
 
-### 🛒 **Core E-Commerce**
-- Multi-vendor marketplace with vendor stores
-- Product catalog with categories and collections
-- Shopping cart, wishlist, and secure checkout (shipping + payment steps)
-- Order history and order details
-- Product reviews and ratings
-
-### 🏪 **Role Dashboards**
-- **Customer:** dashboard, orders, chat with sellers
-- **Seller:** dashboard, product management (CRUD), orders, sales reports, payments, chat — plus account-pending/deactivated states
-- **Admin:** dashboard, product & category management, seller approvals, sales reports, content management (CMS), payment requests, chat
-
-### 🌍 **Internationalization**
-- Locales: **`en`** (default) and **`fa`** (RTL support)
-- Powered by [next-intl](https://next-intl-docs.vercel.app/) with locale-prefixed, SEO-friendly URLs (`/en/...`, `/fa/...`)
-- Translations in `messages/en.json` and `messages/fa.json`
-
-### 🔐 **Authentication & Authorization**
-- Custom JWT auth against the Marketplace API (access token stored in localStorage + cookie, role stored in an `authRole` cookie)
-- Route protection via [`proxy.ts`](proxy.ts) — Next.js 16's renamed middleware (there is deliberately no `middleware.ts`)
-- Optional **Google SSO** via NextAuth (enabled only when `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` are set)
-
-### 💬 **Real-time**
-- In-app messaging (customer ↔ seller ↔ admin) via **Socket.IO**
-
-### 🎨 **UI/UX**
-- Responsive design (mobile, tablet, desktop)
-- Dark/light mode ([next-themes](https://github.com/pacocoursey/next-themes))
-- Radix UI primitives + shadcn-style components
-
----
-
-## 🛠 Tech Stack
-
-- [Next.js 16](https://nextjs.org/) (App Router) + [React 18](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS](https://tailwindcss.com/) + [Radix UI](https://www.radix-ui.com/) + [@base-ui/react](https://base-ui.com/)
-- [Zustand](https://github.com/pmndrs/zustand) — state management
-- [next-intl](https://next-intl-docs.vercel.app/) — i18n
-- [Axios](https://axios-http.com/) — API client (proxied through Next.js API routes)
-- [Socket.IO client](https://socket.io/) — real-time chat
-- [NextAuth.js](https://next-auth.js.org/) — optional Google SSO
-- **Package manager: [pnpm](https://pnpm.io/) 9** (pinned in the Dockerfiles; npm/yarn are not supported — `package-lock.json` is gitignored)
-
----
-
-## 💻 Installation
+## Getting started
 
 ### Prerequisites
-- **Node.js 20.9+** (required by Next.js 16)
-- **pnpm 9** (`corepack enable` if needed)
-- Git
-- The **Marketplace API** (Django REST) running at `http://localhost:5000` — see the note above
 
-### Quick Start
+- Node.js 20.9 or later
+- [pnpm](https://pnpm.io/) 9 (`corepack enable` activates it)
+- The [Marketplace API](https://github.com/alijamshidy/nodejs-ecommerce-api) running on port 5000
 
-1. **Clone the repository:**
+### Run locally
+
+1. Clone the repository and install dependencies:
+
    ```bash
    git clone https://github.com/alijamshidy/multi-vendor-ecommerce.git
    cd multi-vendor-ecommerce
-   ```
-
-2. **Install dependencies:**
-   ```bash
    pnpm install
    ```
 
-3. **Set up environment variables:**
+2. Create the environment file and adjust the values:
+
    ```bash
    cp .env.example .env.local
    ```
-   Edit `.env.local` (see [Environment Variables](#-environment-variables)).
 
-4. **Run the development server:**
+3. Start the development server:
+
    ```bash
    pnpm dev
    ```
 
-5. **Build for production:**
-   ```bash
-   pnpm build
-   pnpm start
-   ```
+The app runs at `http://localhost:3000` and redirects to `/en`. The Persian storefront is at `/fa`.
 
-The application starts at `http://localhost:3000`.
+The API has no registered users on a fresh database. Seed it with `npm run seed` in the API repository, or register an account through the UI.
 
-### Docker
+### Run with Docker
 
 ```bash
 docker compose up --build
 ```
 
-- Single `web` service (Node 20 Alpine, multi-stage pnpm build, Next.js standalone output)
-- Host port **`3002`** → container port 3000 (override with `PORT`)
-- Inside Docker, set `MARKETPLACE_API_URL=http://host.docker.internal:5000` so the container can reach the API on your host
+The `web` service builds a standalone Next.js image and serves it on `http://localhost:3002`. Inside the container, `MARKETPLACE_API_URL` points to `http://host.docker.internal:5000` so the container reaches the API on your host.
 
----
+## Environment variables
 
-## ⚙ Environment Variables
-
-All variables are in [`.env.example`](.env.example):
+[`.env.example`](.env.example) lists every variable.
 
 | Variable | Description | Default |
-|----------|-------------|---------|
-| `MARKETPLACE_API_URL` | Django API origin used **server-side** (API proxy) | `http://localhost:5000` |
-| `NEXT_PUBLIC_MARKETPLACE_API_URL` | Public API origin (media URLs), docker build arg | `http://localhost:5000` |
-| `NEXT_PUBLIC_WEBSITE_URL` | Public site URL (share links), docker build arg | `http://localhost:3000` |
-| `NEXTAUTH_SECRET` | Secret for the optional Google SSO route | — |
-| `GOOGLE_CLIENT_ID` | Google OAuth client ID (optional) | — |
-| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret (optional) | — |
+| --- | --- | --- |
+| `MARKETPLACE_API_URL` | API origin used by server-side code and the `/api` proxy | `http://localhost:5000` |
+| `NEXT_PUBLIC_MARKETPLACE_API_URL` | API origin used for media URLs and the chat socket | `http://localhost:5000` |
+| `NEXT_PUBLIC_WEBSITE_URL` | Public site URL used in share links | `http://localhost:3000` |
+| `NEXTAUTH_SECRET` | Secret for the optional Google sign-in route | empty |
+| `GOOGLE_CLIENT_ID` | Google OAuth client ID. Google sign-in stays off until both Google values are set | empty |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret | empty |
 
-**Architecture note:** browser code calls axios with baseURL `/api`, which is proxied by `app/api/[...path]/route.ts` to `${MARKETPLACE_API_URL}/api/...`. Server-side code calls the Django API directly. Never call port 5000 from browser code.
+## How requests and access control work
 
----
+Browser code calls Axios with the base URL `/api`. The route handler in `app/api/[...path]/route.ts` forwards each request to `${MARKETPLACE_API_URL}/api/...`, so the browser never calls port 5000 directly. Server-side code calls the API origin directly.
 
-## 📁 Folder Structure
+`proxy.ts` is the Next.js 16 replacement for `middleware.ts`. It applies locale routing, then checks the `accessToken` or `customerToken` cookie and the `authRole` cookie:
 
-```
-multi-vendor-ecommerce/
-├── app/
-│   ├── [locale]/            # i18n locale routing (en, fa)
-│   │   ├── (auth)/          # login, register, reset_password
-│   │   ├── admin/           # Admin dashboard (products, categories, sellers, sales, chat, content, payment-request)
-│   │   ├── seller/          # Seller dashboard (products CRUD, orders, sales, payments, chat)
-│   │   ├── customer/        # Customer dashboard, chat, categories, collections
-│   │   ├── products/        # Catalog + [id]
-│   │   ├── categories/      # + [slug]
-│   │   ├── collections/     # + [slug]
-│   │   ├── cart/            # Cart
-│   │   ├── checkout/        # Checkout (+ payment, shipping)
-│   │   ├── orders/          # Orders + [orderId]
-│   │   ├── wishlist/        # Wishlist
-│   │   ├── profile/         # Profile (+ change-password)
-│   │   ├── dashboard/       # Role dashboard entry
-│   │   └── ...              # about, blog, contact, reviews, unauthorized
-│   ├── api/
-│   │   ├── [...path]/       # Proxy to the Django Marketplace API
-│   │   └── auth/            # NextAuth (Google SSO)
-│   └── layout.tsx           # Root layout + providers
-├── components/              # admin/, auth/, catalog/, commerce/, filter/, form/,
-│   │                        # global/, home/, layout/, navbar/, orders/, pages/,
-│   │                        # products/, reviews/, seo/, sidebar/, single-product/, ui/
-├── context/                 # React Context providers
-├── hooks/                   # Custom React hooks
-├── i18n/                    # next-intl (routing, navigation, request)
-├── lib/                     # API proxy, API types, mappers
-├── messages/                # en.json, fa.json
-├── store/                   # Zustand stores
-├── types/                   # TypeScript types
-├── utils/                   # Utility functions
-├── proxy.ts                 # Next.js 16 middleware — route & role protection
-├── docker-compose.yml
-├── Dockerfile / Dockerfile.dev
-├── .env.example
-└── AGENTS.md                # AI-agent / contributor guide (architecture, endpoints, conventions)
-```
+- Public pages are the home page, auth pages, products, categories, collections, and the content pages (about, blog, contact, reviews)
+- `/admin/*` requires the `admin` role and `/seller/*` requires the `seller` role. Other roles go to `/unauthorized`
+- Cart, checkout, orders, wishlist, profile, and dashboard pages require a signed-in user
 
----
-
-## 🚀 Demo
-
-### Access the application (after `pnpm dev` and a running API):
-- **Homepage:** `http://localhost:3000` (redirects to `/en`)
-- **Admin dashboard:** `http://localhost:3000/en/admin/dashboard`
-- **Seller dashboard:** `http://localhost:3000/en/seller/dashboard`
-- **Customer dashboard:** `http://localhost:3000/en/customer/dashboard`
-- **Persian (RTL):** `http://localhost:3000/fa`
-
-> ℹ️ There are no demo accounts in this repo — users come from the Marketplace API's database (create them there, then log in through the UI).
-
----
-
-## 📦 Available Scripts
+## Scripts
 
 | Script | Description |
-|--------|-------------|
-| `pnpm dev` | Start development server |
-| `pnpm build` | Build for production |
-| `pnpm start` | Start production server |
+| --- | --- |
+| `pnpm dev` | Start the development server |
+| `pnpm build` | Create a production build (standalone output) |
+| `pnpm start` | Run the production build |
 | `pnpm lint` | Run ESLint |
 
----
+## Project structure
 
-## 🎯 Project Roadmap
+```text
+app/[locale]/(auth)/      login, register, reset password
+app/[locale]/(default)/   storefront, customer, seller, and admin pages
+app/api/                  API proxy and NextAuth routes
+components/               feature components, ui primitives, page content
+store/                    Zustand stores, one per domain
+lib/                      Axios client, API endpoints, auth helpers, mappers
+i18n/ and messages/       next-intl routing and translations
+proxy.ts                  locale routing and role-based access control
+```
 
-- [x] Core e-commerce functionality
-- [x] Multi-vendor role dashboards (admin / seller / customer)
-- [x] Internationalization (en + fa RTL)
-- [x] Real-time chat
-- [ ] Advanced analytics
-- [ ] AI-powered recommendations
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-> See [AGENTS.md](AGENTS.md) for the architecture overview, API conventions, and coding guidelines.
-
----
-
-## 📜 License
-
-This project is **private** and all rights are reserved.
-
----
-
-## 🆘 Support
-
-For support, please open an issue or contact the maintainer.
-
----
-
-## 🏷 Topics
-
-`nextjs`, `react`, `typescript`, `ecommerce`, `multi-vendor`, `marketplace`, `tailwindcss`, `zustand`, `i18n`, `rtl`, `dashboard`, `socket-io`, `frontend`
+[`AGENTS.md`](AGENTS.md) documents conventions for contributors and AI coding agents.
